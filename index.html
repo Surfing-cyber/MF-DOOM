@@ -13,13 +13,12 @@
       gap: 15px;
     }
     .controls, #song-buttons {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      justify-content: center;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* Creates 3 equal columns */
+    gap: 10px; /* Space between rows and columns */
+    max-width: 400px;
     }
     #song-buttons {
-      flex-direction: column;
       width: 260px;
     }
     button {
