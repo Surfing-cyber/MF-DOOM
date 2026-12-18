@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>MP3 Playlist Player</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 50px;
+      gap: 15px;
+    }
+    button {
+      padding: 10px 16px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h3 id="now-playing">Click Play to start</h3>
+
+  <div>
+    <button onclick="prevTrack()">Previous</button>
+    <button onclick="togglePlay()" id="play-btn">Play</button>
+    <button onclick="nextTrack()">Next</button>
+  </div>
+
+  <script>
+    // 1. Add your MP3 file paths or URLs here
+    const playlist = [
+      "AllCaps.mp3",
+      "ArrowRoot.mp3",
+      "song3.mp3"
+    ];
+
+    let currentIndex = 0;
+    const player = new Audio(playlist[currentIndex]);
+    const statusText = document.getElementById("now-playing");
+    const playBtn = document.getElementById("play-btn");
+
+    // 2. Automatically move to the next song when the current one finishes
+    player.addEventListener("ended", () => {
+      nextTrack();
+    });
+
+    function loadAndPlay(index) {
+      currentIndex = index;
+      player.src = playlist[currentIndex];
+      player.play();
+      statusText.textContent = `Playing: ${playlist[currentIndex]}`;
+      playBtn.textContent = "Pause";
+    }
+
+    function togglePlay() {
+      if (player.paused) {
+        player.play();
+        statusText.textContent = `Playing: ${playlist[currentIndex]}`;
+        playBtn.textContent = "Pause";
+      } else {
+        player.pause();
+        playBtn.textContent = "Play";
+      }
+    }
+
+    function nextTrack() {
+      // Loop back to the first song after the last one ends
+      const nextIndex = (currentIndex + 1) % playlist.length;
+      loadAndPlay(nextIndex);
+    }
+
+    function prevTrack() {
+      const prevIndex = (currentIndex - 1 + playlist.length) % playlist.length;
+      loadAndPlay(prevIndex);
+    }
+  </script>
+
+</body>
+</html>
